@@ -1,4 +1,7 @@
-const API_URL = "https://ai-memory-search-engine.onrender.com";
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  "https://ai-memory-search-engine.onrender.com";
+
 
 // Helper Functions
 
@@ -10,6 +13,7 @@ function getAuthHeaders() {
   };
 }
 
+
 async function handleResponse(response) {
   const data = await response.json();
 
@@ -19,6 +23,7 @@ async function handleResponse(response) {
 
   return data;
 }
+
 
 // CHAT
 
@@ -36,6 +41,8 @@ export async function search(question) {
 
   return handleResponse(response);
 }
+
+
 export async function getChatHistory() {
   const response = await fetch(
     `${API_URL}/chat/history`,
@@ -48,6 +55,8 @@ export async function getChatHistory() {
 
   return handleResponse(response);
 }
+
+
 export async function clearChatHistory() {
   const response = await fetch(
     `${API_URL}/chat/history`,
@@ -61,6 +70,7 @@ export async function clearChatHistory() {
 
   return handleResponse(response);
 }
+
 
 // DOCUMENTS
 
@@ -80,6 +90,7 @@ export async function uploadDocument(file) {
   return handleResponse(response);
 }
 
+
 export async function getDocuments() {
   const response = await fetch(`${API_URL}/documents`, {
     headers: {
@@ -89,6 +100,7 @@ export async function getDocuments() {
 
   return handleResponse(response);
 }
+
 
 export async function deleteDocument(filename) {
   const response = await fetch(
@@ -104,6 +116,7 @@ export async function deleteDocument(filename) {
   return handleResponse(response);
 }
 
+
 // MEMORIES
 
 export async function getMemories() {
@@ -115,6 +128,7 @@ export async function getMemories() {
 
   return handleResponse(response);
 }
+
 
 export async function saveMemory(memory) {
   const response = await fetch(`${API_URL}/memory`, {
@@ -129,6 +143,7 @@ export async function saveMemory(memory) {
   return handleResponse(response);
 }
 
+
 export async function deleteMemory(id) {
   const response = await fetch(`${API_URL}/memory/${id}`, {
     method: "DELETE",
@@ -139,6 +154,7 @@ export async function deleteMemory(id) {
 
   return handleResponse(response);
 }
+
 
 export async function updateMemory(id, memory) {
   const response = await fetch(

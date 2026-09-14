@@ -78,9 +78,8 @@ app.add_middleware(
         # Local development frontend
         "http://localhost:5173",
 
-        # Add your deployed frontend URL here
-        # Example:
-        # "https://your-frontend.onrender.com",
+        # Deployed Vercel frontend
+        "https://ai-memory-search-engine.vercel.app",
     ],
 
     allow_credentials=True,
